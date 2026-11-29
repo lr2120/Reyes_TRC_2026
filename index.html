@@ -45,6 +45,9 @@
   .same-height { display: flex; gap: 12px; align-items: flex-start; }
   .same-height > img, .same-height > a { flex-basis: 0; min-width: 0; }
   .same-height img { display: block; width: 100%; height: auto; }
+  /* A white diagram shown dark, for a dark room: white becomes the page's panel color, black becomes light,
+     and the hue turn puts the colored lines back to their own hues. */
+  img.dark-diagram { filter: invert(0.89) hue-rotate(180deg); }
   .two-up { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
   .two-up img { display: block; width: 100%; height: auto; }
   .ref.flush { padding-left: 0; text-indent: 0; }       /* every line of the citation starts at the left edge */
@@ -105,7 +108,7 @@
       <!-- Two pictures of the same height: each takes a share of the width equal to its width/height ratio. -->
       <div class="same-height">
         <img style="flex-grow: 3.0462" src="water_steps.png" width="1584" height="520" alt="Three square panels seen from above: a single sine wave as parallel stripes, five waves added into a pattern of bumps, and all 56 waves added into fine irregular ripples.">
-        <a style="flex-grow: 2.0408" href="https://developer.nvidia.com/gpugems/gpugems/part-i-natural-effects/chapter-1-effective-water-simulation-physical-models"><img src="https://developer.download.nvidia.com/books/gpugems/fig01-02.jpg" width="400" height="196" alt="GPU Gems figure 1-2: one wave with its wavelength L, amplitude A and speed S marked, drawn at two moments."></a>
+        <a style="flex-grow: 2.0408" href="https://developer.nvidia.com/gpugems/gpugems/part-i-natural-effects/chapter-1-effective-water-simulation-physical-models"><img class="dark-diagram" src="https://developer.download.nvidia.com/books/gpugems/fig01-02.jpg" width="400" height="196" alt="GPU Gems figure 1-2: one wave with its wavelength L, amplitude A and speed S marked, drawn at two moments."></a>
       </div>
       <p class="ref flush"><a class="cite" href="https://developer.nvidia.com/gpugems/gpugems/part-i-natural-effects/chapter-1-effective-water-simulation-physical-models">M. Finch, &ldquo;Effective water simulation from physical models,&rdquo; in <i>GPU Gems: Programming Techniques, Tips, and Tricks for Real-Time Graphics</i>, R. Fernando, Ed. Boston, MA, USA: Addison-Wesley, 2004, ch. 1, pp. 5&ndash;29. [Online]. Available: <span class="url">https://developer.nvidia.com/gpugems/gpugems/part-i-natural-effects/chapter-1-effective-water-simulation-physical-models</span></a></p>
     </div>
@@ -121,7 +124,7 @@
         <img src="petal.jpg" width="520" height="520" alt="A pink hydrangea floret, lit from behind against the bright sky.">
         <img src="wing.jpg" width="520" height="520" alt="A floret turning into a butterfly: round pink wings lit from behind, a dark body just formed.">
       </div>
-      <img src="diffuse_transmision.png" width="1017" height="325" alt="From the KHR_materials_diffuse_transmission specification: the definition of diffuse transmission, and a backlit plane shown with diffuse transmission 0, 0.25, 0.5, 0.75 and 1.">
+      <img src="diffuse_transmission_dark.png" width="1017" height="325" alt="From the KHR_materials_diffuse_transmission specification: the definition of diffuse transmission, and a backlit plane shown with diffuse transmission 0, 0.25, 0.5, 0.75 and 1.">
       <p class="ref flush"><a class="cite" href="https://github.com/KhronosGroup/glTF/tree/main/extensions/2.0/Khronos/KHR_materials_diffuse_transmission">T. Haeussler <i>et al.</i>, &ldquo;KHR_materials_diffuse_transmission,&rdquo; glTF 2.0 extension specification (release candidate), The Khronos Group, 2025. [Online]. Available: <span class="url">https://github.com/KhronosGroup/glTF/tree/main/extensions/2.0/Khronos/KHR_materials_diffuse_transmission</span></a></p>
     </div>
   </section>
