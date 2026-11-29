@@ -143,10 +143,13 @@
     fit();
     window.addEventListener("resize", fit);
 
-    // Tabs. The address remembers the open tab (#show-piece-1 ...), so a reload or a link opens the same one.
-    // Keys: 1 to 5 open a tab, the left and right arrows step through them, H hides or shows the row of tabs.
+    // Tabs. The address shows the open tab by its heading (#Fleeting-Twilight-Image, #Inspiration, #The-Sky, ...),
+    // so a reload or a link opens the same one. Keys: 1 to 6 open a tab, the left and right arrows step through them,
+    // H hides or shows the row of tabs.
     var tabs = Array.prototype.slice.call(document.querySelectorAll("nav button"));
     var video = document.getElementById("piece-video");
+    function nameOf(t) { return t.textContent.trim().replace(/[^A-Za-z0-9]+/g, "-").replace(/^-|-$/g, ""); }
+    function tabFor(id) { return tabs.filter(function (t) { return t.getAttribute("data-panel") === id; })[0]; }
     function show(id) {
       tabs.forEach(function (t) {
         var on = t.getAttribute("data-panel") === id;
@@ -154,7 +157,8 @@
         document.getElementById(t.getAttribute("data-panel")).classList.toggle("shown", on);
       });
       if (id !== "piece-2") { video.pause(); }
-      if (location.hash !== "#show-" + id) { history.replaceState(null, "", "#show-" + id); }
+      var name = "#" + nameOf(tabFor(id));
+      if (location.hash !== name) { history.replaceState(null, "", name); }
       window.scrollTo(0, 0);
     }
     tabs.forEach(function (t) { t.addEventListener("click", function () { show(t.getAttribute("data-panel")); t.blur(); }); });
@@ -166,8 +170,12 @@
       else if (e.key === "ArrowRight") { show(tabs[Math.min(i + 1, tabs.length - 1)].getAttribute("data-panel")); }
       else if (e.key === "ArrowLeft") { show(tabs[Math.max(i - 1, 0)].getAttribute("data-panel")); }
     });
-    var start = location.hash.replace(/^#(show-)?/, "");
-    show(document.getElementById(start) && start !== "" ? start : tabs[0].getAttribute("data-panel"));
+    // Opening tab: the one named in the address (by heading; the older #show-... form still works), else the first.
+    var asked = decodeURIComponent(location.hash.slice(1)).toLowerCase();
+    var first = tabs.filter(function (t) {
+      return nameOf(t).toLowerCase() === asked || "show-" + t.getAttribute("data-panel") === asked;
+    })[0] || tabs[0];
+    show(first.getAttribute("data-panel"));
     window.addEventListener("load", function () { window.scrollTo(0, 0); });
   })();
 </script>
