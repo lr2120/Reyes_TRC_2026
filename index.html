@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Fleeting Twilight | 2026 Teapot Rendering Competition</title>
+<style>
+  :root { --bg: #121214; --panel: #1b1b1f; --line: #2c2c33; --text: #e9e7e2; --soft: #a9a6a0; --accent: #e7c078; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.55 "Segoe UI", system-ui, -apple-system, Helvetica, Arial, sans-serif; }
+  a { color: var(--accent); }
+
+  /* Tabs: one per part of the presentation. Click a tab, or press its number key, or the left and right arrows. */
+  nav { position: sticky; top: 0; z-index: 2; display: flex; flex-wrap: wrap; justify-content: center; gap: 2px;
+        background: #0b0b0d; border-bottom: 1px solid var(--line); padding: 0 8px; }
+  nav button { font: inherit; font-size: 14px; color: var(--soft); background: none; border: 0; border-bottom: 2px solid transparent;
+               padding: 8px 14px 7px; cursor: pointer; }
+  nav button:hover { color: var(--text); }
+  nav button[aria-selected="true"] { color: var(--text); border-bottom-color: var(--accent); }
+  body.no-tabs nav { display: none; }          /* key H hides the tabs, for more room; H again brings them back */
+  .panel { display: none; }
+  .panel.shown { display: block; }
+
+  /* The label bar above a competition piece: separate from the piece, never on it. */
+  .piece-bar { background: #0b0b0d; color: var(--text); text-align: center; font-size: 16px; letter-spacing: .02em; padding: 7px 12px; }
+  .piece-bar b { color: var(--accent); font-weight: 600; }
+  /* The competition pieces: shown as rendered, unscaled and unframed. Wider than the window, they scroll. */
+  .piece { overflow-x: auto; text-align: center; line-height: 0; }
+  .piece img, .piece video { display: inline-block; max-width: none; border: 0; }
+
+  section { max-width: 1240px; margin: 0 auto; padding: 22px 20px 40px; }
+  h2 { font-size: 22px; margin: 0 0 14px; font-weight: 600; }
+  .figure { background: var(--panel); border: 1px solid var(--line); padding: 10px; margin-bottom: 18px; }
+  .figure img { display: block; width: 100%; height: auto; }
+  .caption { color: var(--soft); font-size: 15px; margin: 8px 2px 2px; line-height: 1.45; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: stretch; }
+  .pair .figure img { height: 560px; width: 100%; object-fit: contain; }
+  .row { display: grid; grid-template-columns: 3fr 2fr; gap: 24px; align-items: start; }
+  .ref { color: var(--soft); font-size: 15px; padding-left: 2.2em; text-indent: -2.2em; }
+  .strip { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+  .strip img { width: 100%; height: auto; display: block; }
+  .column { max-width: 1017px; margin: 0 auto; }
+  .column > img { display: block; width: 100%; height: auto; }
+  .column > a > img.portrait, .column img.portrait { display: block; width: auto; max-width: 100%; height: 640px; }
+  .same-height { display: flex; gap: 12px; align-items: flex-start; }
+  .same-height > img, .same-height > a { flex-basis: 0; min-width: 0; }
+  .same-height img { display: block; width: 100%; height: auto; }
+  .two-up { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+  .two-up img { display: block; width: 100%; height: auto; }
+  .ref.flush { padding-left: 0; text-indent: 0; }       /* every line of the citation starts at the left edge */
+  a.cite { color: var(--soft); text-decoration: none; }
+  a.cite:hover { color: var(--text); }
+  a.cite .url { color: var(--accent); text-decoration: underline; }
+  .credit { color: var(--soft); font-size: 14px; margin-top: 26px; }
+  @media (max-width: 860px) { .row, .pair { grid-template-columns: 1fr; } .pair .figure img { height: auto; } }
+</style>
+</head>
+<body>
+
+<nav role="tablist">
+  <button role="tab" data-panel="piece-1">Fleeting Twilight (Image)</button>
+  <button role="tab" data-panel="inspiration">Inspiration</button>
+  <button role="tab" data-panel="sky">The Sky</button>
+  <button role="tab" data-panel="sea">The Sea</button>
+  <button role="tab" data-panel="wings">Petals and Wings</button>
+  <button role="tab" data-panel="piece-2">Fleeting Twilight (Video)</button>
+</nav>
+
+<div class="panel" id="piece-1" role="tabpanel">
+  <div class="piece">
+    <img id="piece-img" src="teapot.png" width="1920" height="1080" alt="A glass teapot holding lilac flowers stands in shallow rippled water at dusk; butterflies fly off to the upper right.">
+  </div>
+</div>
+
+<div class="panel" id="piece-2" role="tabpanel">
+  <div class="piece">
+    <video id="piece-video" src="video.mp4" width="1280" height="720" controls preload="auto" playsinline></video>
+  </div>
+</div>
+
+<div class="panel" id="inspiration" role="tabpanel">
+  <section>
+    <div class="column">
+      <h2>Inspiration</h2>
+      <a href="https://www.ashrafularefin.com/"><img class="portrait" src="inspiration_arefin.jpg" width="401" height="506" alt="Photograph: blue and violet hydrangea florets in a small glass jar of water, warm out-of-focus lights behind, one floret fallen on the ground."></a>
+      <p class="ref flush"><a class="cite" href="https://www.ashrafularefin.com/">Photograph by Ashraful Arefin. All rights reserved by the photographer. <span class="url">https://www.ashrafularefin.com/</span></a></p>
+    </div>
+  </section>
+</div>
+
+<div class="panel" id="sky" role="tabpanel">
+  <section>
+    <div class="column">
+      <h2>The Sky</h2>
+      <img src="sky_photograph.jpg" width="2048" height="1024" alt="The sky photograph as a full panorama, with a white frame around the part the camera sees.">
+      <p class="ref flush"><a class="cite" href="https://polyhaven.com/a/belfast_sunset_puresky">&ldquo;Belfast Sunset (Pure Sky),&rdquo; Poly Haven, CC0. <span class="url">https://polyhaven.com/a/belfast_sunset_puresky</span></a></p>
+    </div>
+  </section>
+</div>
+
+<div class="panel" id="sea" role="tabpanel">
+  <section>
+    <div class="column">
+      <h2>The Sea: a sum of sine waves</h2>
+      <!-- Two pictures of the same height: each takes a share of the width equal to its width/height ratio. -->
+      <div class="same-height">
+        <img style="flex-grow: 3.0462" src="water_steps.png" width="1584" height="520" alt="Three square panels seen from above: a single sine wave as parallel stripes, five waves added into a pattern of bumps, and all 56 waves added into fine irregular ripples.">
+        <a style="flex-grow: 2.0408" href="https://developer.nvidia.com/gpugems/gpugems/part-i-natural-effects/chapter-1-effective-water-simulation-physical-models"><img src="https://developer.download.nvidia.com/books/gpugems/fig01-02.jpg" width="400" height="196" alt="GPU Gems figure 1-2: one wave with its wavelength L, amplitude A and speed S marked, drawn at two moments."></a>
+      </div>
+      <p class="ref flush"><a class="cite" href="https://developer.nvidia.com/gpugems/gpugems/part-i-natural-effects/chapter-1-effective-water-simulation-physical-models">M. Finch, &ldquo;Effective water simulation from physical models,&rdquo; in <i>GPU Gems: Programming Techniques, Tips, and Tricks for Real-Time Graphics</i>, R. Fernando, Ed. Boston, MA, USA: Addison-Wesley, 2004, ch. 1, pp. 5&ndash;29. [Online]. Available: <span class="url">https://developer.nvidia.com/gpugems/gpugems/part-i-natural-effects/chapter-1-effective-water-simulation-physical-models</span></a></p>
+    </div>
+  </section>
+</div>
+<div class="panel" id="wings" role="tabpanel">
+  <section>
+    <!-- One column, 1017 px wide (the screenshot's own width): the two pictures share it edge to edge above the
+         screenshot, so left and right edges line up. -->
+    <div class="column">
+      <h2>Petals and Wings</h2>
+      <div class="two-up">
+        <img src="petal.jpg" width="520" height="520" alt="A pink hydrangea floret, lit from behind against the bright sky.">
+        <img src="wing.jpg" width="520" height="520" alt="A floret turning into a butterfly: round pink wings lit from behind, a dark body just formed.">
+      </div>
+      <img src="diffuse_transmision.png" width="1017" height="325" alt="From the KHR_materials_diffuse_transmission specification: the definition of diffuse transmission, and a backlit plane shown with diffuse transmission 0, 0.25, 0.5, 0.75 and 1.">
+      <p class="ref flush"><a class="cite" href="https://github.com/KhronosGroup/glTF/tree/main/extensions/2.0/Khronos/KHR_materials_diffuse_transmission">T. Haeussler <i>et al.</i>, &ldquo;KHR_materials_diffuse_transmission,&rdquo; glTF 2.0 extension specification (release candidate), The Khronos Group, 2025. [Online]. Available: <span class="url">https://github.com/KhronosGroup/glTF/tree/main/extensions/2.0/Khronos/KHR_materials_diffuse_transmission</span></a></p>
+    </div>
+  </section>
+</div>
+
+<script>
+  (function () {
+    // The image is shown pixel for pixel: one image pixel on one screen pixel, whatever the display scaling.
+    var img = document.getElementById("piece-img");
+    function fit() { var r = window.devicePixelRatio || 1; img.style.width = (1920 / r) + "px"; img.style.height = (1080 / r) + "px"; }
+    fit();
+    window.addEventListener("resize", fit);
+
+    // Tabs. The address remembers the open tab (#show-piece-1 ...), so a reload or a link opens the same one.
+    // Keys: 1 to 5 open a tab, the left and right arrows step through them, H hides or shows the row of tabs.
+    var tabs = Array.prototype.slice.call(document.querySelectorAll("nav button"));
+    var video = document.getElementById("piece-video");
+    function show(id) {
+      tabs.forEach(function (t) {
+        var on = t.getAttribute("data-panel") === id;
+        t.setAttribute("aria-selected", on ? "true" : "false");
+        document.getElementById(t.getAttribute("data-panel")).classList.toggle("shown", on);
+      });
+      if (id !== "piece-2") { video.pause(); }
+      if (location.hash !== "#show-" + id) { history.replaceState(null, "", "#show-" + id); }
+      window.scrollTo(0, 0);
+    }
+    tabs.forEach(function (t) { t.addEventListener("click", function () { show(t.getAttribute("data-panel")); t.blur(); }); });
+    document.addEventListener("keydown", function (e) {
+      if (e.target.tagName === "VIDEO" && (e.key === "ArrowLeft" || e.key === "ArrowRight")) { return; }
+      var i = tabs.findIndex(function (t) { return t.getAttribute("aria-selected") === "true"; });
+      if (e.key === "h" || e.key === "H") { document.body.classList.toggle("no-tabs"); }
+      else if (e.key >= "1" && e.key <= String(tabs.length)) { show(tabs[+e.key - 1].getAttribute("data-panel")); }
+      else if (e.key === "ArrowRight") { show(tabs[Math.min(i + 1, tabs.length - 1)].getAttribute("data-panel")); }
+      else if (e.key === "ArrowLeft") { show(tabs[Math.max(i - 1, 0)].getAttribute("data-panel")); }
+    });
+    var start = location.hash.replace(/^#(show-)?/, "");
+    show(document.getElementById(start) && start !== "" ? start : tabs[0].getAttribute("data-panel"));
+    window.addEventListener("load", function () { window.scrollTo(0, 0); });
+  })();
+</script>
+
+</body>
+</html>
